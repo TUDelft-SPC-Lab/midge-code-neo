@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.20.0)
+
+# Custom boards live in firmware/boards; don't rely on BOARD_ROOT being exported
+list(APPEND BOARD_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 
 project(blinky)
